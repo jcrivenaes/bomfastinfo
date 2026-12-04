@@ -10,8 +10,7 @@ author: "J. C. Rivenæs"
 aliases:
   - "/post/nei-hordfast-koster-ikke-bare-14-milliarder-for-staten/"
 categories: ["Bompenger", "Samfunnsnytte", "Sammenligninger"]
-featured: true
-weight: 3
+featured: false
 ---
 
 Pådriverselskapet Hordfast AS har de siste årene påstått at Hordfast koster "bare" 14

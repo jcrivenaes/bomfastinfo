@@ -2,6 +2,18 @@
 # Offentlig kildeliste, generert av scripts/ppkilder.py export fra den private
 # 112_ryfast_eiganes/kilder.yaml. Ikke rediger her; endringer overskrives.
 
+- id: holte_vista_2011--ryfast_eiganes_ks2
+  tittel: KS2 Ryfast og Eiganestunnelen
+  url: https://www.regjeringen.no/globalassets/upload/sd/vedlegg/ks-rapporter/ks2ryfastoffredvers.pdf?id=2308268
 - id: menon_2024--evaluering_ryfast_eiganes
   tittel: Evaluering av Rv1 Ryfast og E39 Eiganestunnelen
   url: https://kudos.dfo.no/documents/83134/files/37915.pdf
+- id: sd_2012--ryfast_eiganes_finansiering_etc
+  tittel: Prop. 109 S. Utbygging og finansiering av r v 13 Ryfylkesambandet (Ryfast) og fastsetjing av
+    styrings- og kostnadsramme for E39 Eiganestunnelen i Rogaland
+  url: https://www.regjeringen.no/contentassets/f2724b7ac2404f36aead52e91812e8de/nn-no/pdfs/prp201120120109000dddpdfs.pdf
+- id: stortinget_2020--ryfast_stortingsproposisjon_bompenger
+  tittel: Prop. 44 S. Forslag til takst- og rabattsystem for prosjektet r v 13 Ryfylkesambandet (Ryfast)
+    i Rogaland og til forlengelse av bompengeinnkrevingen i Samferdselspakke for Kristiansandsregionen
+    fase 1
+  url: https://www.regjeringen.no/no/dokumenter/prop.-44-s-20192020/id2690456/

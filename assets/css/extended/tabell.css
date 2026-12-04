@@ -1,0 +1,8 @@
+/* Mindre skrift i tette tabeller: skriv {.tabell-liten} på linjen rett under tabellen. */
+.post-content table.tabell-liten {
+  font-size: 0.85em;
+}
+.post-content table.tabell-liten th,
+.post-content table.tabell-liten td {
+  padding: 0.35em 0.6em;
+}
