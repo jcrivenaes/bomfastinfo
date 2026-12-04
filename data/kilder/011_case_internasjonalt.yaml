@@ -1,0 +1,76 @@
+# cspell:disable
+# Offentlig kildeliste, generert av scripts/ppkilder.py export fra den private
+# 011_case_internasjonalt/kilder.yaml. Ikke rediger her; endringer overskrives.
+
+- id: ansar_etal_2016--infrastructure_growth_or_fragility
+  tittel: Does infrastructure investment lead to economic growth or economic fragility? Evidence from
+    China
+  url: http://arxiv.org/abs/1609.00415
+- id: brady_etal_2003--cost_345_summary_roads
+  tittel: Procedures required for the assessment of highway structures
+  url: http://cost345.zag.si/Reports/COST_345_Summary_Document.pdf
+- id: edwards_2021--cost_overruns_infrastructure_projects
+  tittel: 'Cost overruns in infrastructure projects: Evidence and implications'
+  url: http://kspjournals.org/index.php/JEL/article/view/2175/2174
+- id: finch_etal_2007--queensferry_report_lifecycle
+  tittel: 'Forth Replacement Crossing Study Report 4: Appraisal Report Volume 1: Main Report'
+  url: https://www.transport.gov.scot/media/10155/frcs-report4-mainreport.pdf
+- id: flyvbjerg_2009--survival_of_the_unfittest
+  tittel: 'Survival of the Unfittest: Why the Worst Infrastructure Gets Built - And What We Can Do About
+    It'
+  url: https://www.researchgate.net/publication/46511516_Survival_of_the_Unfittest_Why_the_Worst_Infrastructure_Gets_Built_-_And_What_We_Can_Do_About_It
+- id: flyvbjerg_2012--why_mass_media_matters_megaprojects
+  tittel: 'Why Mass Media Matter and How to Work with Them: Phronesis and Megaprojects'
+  url: https://papers.ssrn.com/abstract=2278219
+- id: flyvbjerg_2016--the_fallacy_of_beneficial_ignorance
+  tittel: 'The fallacy of beneficial ignorance: A test of Hirschman’s hiding hand'
+  url: https://www.researchgate.net/publication/301235777
+- id: flyvbjerg_2016--what_you_should_know_about_megaprojects
+  tittel: 'What you should know about megaprojects and why: An overview'
+  url: https://deliverypdf.ssrn.com/delivery.php?ID=421000089122085064069091121092099031057007068045058024089023085126083016086084029010033060122005052003049115071023000082107086112008078077085085086023109065073109124000078053121076086123116126004007089114065072073068100098022019091104123090103094116114&EXT=pdf&INDEX=TRUE
+- id: flyvbjerg_2019--treathen_by_danish_government
+  tittel: When the Danish government sent their chief planner to threaten me – How power tension points
+    trigger change
+  url: https://www.sbs.ox.ac.uk/oxford-answers/when-danish-government-sent-their-chief-planner-threaten-me-how-power-tension-points
+- id: flyvbjerg_etal_2021--the_cost_benefit_fallacy
+  tittel: 'The cost-benefit fallacy: Why cost-benefit analysis is broken and how to fix it'
+  url: https://www.cambridge.org/core/product/identifier/S2194588821000099/type/journal_article
+- id: riches_etal_2019--queensferry_crossing_maintenance
+  tittel: 'Queensferry Crossing, UK: durability, maintenance, inspection and monitoring'
+  url: http://dx.doi.org/10.1680/jbren.18.00020
+- id: sund_baelt_2018--kattegat_dv_veiforbindelse
+  tittel: Notat Vejforbindelse over Kattegat – Omkostninger til D&V og reinvesteringer baseret på data
+    fra Storebaelts vejforbindelse
+  url: https://kattegat.dk/wp-content/uploads/2019/10/4-Vejforbindelse_Omkostninger-til-DV-og-reinvesteringer-baseret-p%C3%A5-data-fra-Storeb%C3%A6lt.pdf
+- id: sund_baelt_2018--omkostninger_dv_basert_storebaelt_oresund
+  tittel: Notat. Kombineret vej og jernbaneforbindelse over Kattegat – Omkostninger til drift, vedligehold
+    og reinvesteringer baseret på data fra Storebaelts og Øresunds faste forbindelser
+  url: https://kattegat.dk/wp-content/uploads/2019/10/5-Kombinerede-vej-og-jernbaneforbindelse-_Omkostninger-til-D-V.pdf
+- id: sund_baelt_2021--kattegat_estimering_dv_etc
+  tittel: Notat Kattegatforbindelsen Estimering af omkostninger til D&V og reinvesteringer
+  url: https://kattegat.dk/wp-content/uploads/2022/06/Kattegatforbindelsen-Estimering-af-omkostninger-til-DV-og-reinvesteringer.pdf
+- id: sund_baelt_2022--kattegat_forundersokelse_finans
+  tittel: Forundersøgelse af en fast forbindelse over Kattegat - finansiel analyse
+  url: https://kattegat.dk/wp-content/uploads/2022/06/Finansiel-analyse.pdf
+- id: sund_baelt_etal_2018--kattegat_strategisk_analyse
+  tittel: 'En fast forbindelse over Kattegat: Strategisk analyse af en ren vejforbindelse samt en kombineret
+    vej- og jernbaneforbindelse'
+  url: https://www.trm.dk/media/hmpll2wz/strategisk-analyse-af-en-fast-forbindelse-over-kattegat-december-2018pdf.pdf
+- id: transport_scotland_2008--queensferry_crossing_life_cycle
+  tittel: Transport Scotland (j1072c-11; queensferry)
+  url: https://www.transport.gov.scot/publication/forth-replacement-crossing-managed-crossing-scheme-scheme-definition-report/j10724c-11/
+- id: transportminister_dk_2022--storebaelt_svar_bla_dv
+  tittel: Svar på spørsmål om Storebælt, april 2022
+  url: https://www.ft.dk/samling/20211/beslutningsforslag/B189/spm/1/svar/1872932/2557459.pdf
+- id: transportministieriet_2013--storebaelt_anleggskost
+  tittel: Transportudvalget 2012-13 TRU Alm.del endeligt svar på spørgsmål 156 Offentligt
+  url: https://www.ft.dk/samling/20121/almdel/tru/spm/156/svar/1019093/1203764.pdf
+- id: vejdir_2018--kattegat_vurdering_dv
+  tittel: Skønsmaessig vurdering af en vejforbindelse over Kattegat
+  url: https://www.trm.dk/media/pflnvr3i/bilag-skoensmaessig-vurdering-af-en-ren-vejforbindelse-over-kattegatpdf.pdf
+- id: woodward_etal_2001--brime_d14_bridge_costs
+  tittel: Deliverable D14 final report
+  url: https://www.researchgate.net/publication/279176443_BRIDGE_MANAGEMENT_IN_EUROPE_BRIME-DELIVERABLE_D14-FINAL_REPORT
+- id: wsp_2024--sr520_toll_revenue_update_seattle
+  tittel: SR 520 Bridge Net Toll Revenue Report November 2024 Update
+  url: https://wsdot.wa.gov/sites/default/files/2025-11/Toll-SR520Bridge-NetTollRevenueReport-2025.pdf

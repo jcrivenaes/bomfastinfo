@@ -270,8 +270,28 @@ def test_private_entry():
         "hentet": dt.date(2026, 3, 4),
         "offentlig": "nei",
     }
-    assert ppkilder.private_entry(entry) == {"id": "a", "tittel": "T", "dokument": "D"}
-    assert ppkilder.private_entry({"id": "b", "tittel": ""}) == {"id": "b"}
+    assert ppkilder.private_entry(entry) is None  # no offentlig_tittel: left out
+    entry["offentlig_tittel"] = " Innsynssvar, 2026 "
+    assert ppkilder.private_entry(entry) == {"id": "a", "tittel": "Innsynssvar, 2026"}
+
+
+@pytest.mark.parametrize(
+    "annote, title",
+    [
+        ("", ""),
+        ("bare et notat", ""),
+        ("offentlig: Innsynssvar, 2022", "Innsynssvar, 2022"),
+        ("offentlig: ``Email svar fra SVV 2022 no 3''", "Email svar fra SVV 2022 no 3"),
+        ('Notat.  Offentlig :  "Svar fra Vegvesen"  mer', "Svar fra Vegvesen"),
+        ("Lest 2024. offentlig: ``Svar no 3'' privat notat", "Svar no 3"),
+        ("offentlig: Svar uten\n   anførselstegn", "Svar uten anførselstegn"),
+        (r"offentlig: Svar fra Statens vegvesen, Bj{\o}rnafjorden", "Svar fra Statens vegvesen, Bjørnafjorden"),
+        ("ikke offentlig: X", ""),
+    ],
+)
+def test_annote_public_title(annote, title):
+    assert ppkilder.annote_public_title(annote) == title
+    assert ppkilder.private_entry({"id": "b", "offentlig_tittel": ""}) is None
 
 
 def test_export(sources, tmp_path):
@@ -295,6 +315,16 @@ def test_export(sources, tmp_path):
                 "hentet": "2026-01-01",
                 "offentlig": "nei",
             },
+            "xxx_2024--privtitle": {
+                "id": "xxx_2024--privtitle",
+                "tittel": "Sv: 24/123456-1 - SECRET-TITLE",
+                "dokument": "SECRET-DOC",
+                "url": "https://secret.example/2",
+                "offentlig": "nei",
+                "offentlig_tittel": "Innsynssvar, 2024",
+            },
+            "pubtitle": {"id": "pubtitle", "url": "https://q", "offentlig_tittel": "X"},
+            "named": {"id": "named", "offentlig": "nei", "offentlig_tittel": "NAMED-T"},
             "unclear": {"id": "unclear", "url": "https://u.example", "offentlig": "?"},
             "nolink": {"id": "nolink", "tittel": "T"},
             "skip": {"id": "skip", "url": "https://s", "arkiv": "skip"},
@@ -310,12 +340,15 @@ def test_export(sources, tmp_path):
     assert "generert av scripts/ppkilder.py export" in text
     assert yaml.safe_load(text) == [
         {"id": "nolink", "tittel": "T"},  # no link: exported, cited as plain text
-        {"id": "priv", "tittel": "Innsyn"},  # private: title only
         {"id": "pub", "url": "https://p"},
+        {"id": "pubtitle", "url": "https://q"},  # offentlig_tittel ignored (warning)
         {"id": "skip", "url": "https://s"},
-        {"id": "unclear"},  # unclear offentlig counts as private
-    ]
-    for secret in ("secret.example", "u.example", "NOTE-X", "AUTHOR-X", "p.pdf", "2026-01-01"):
+        {"id": "xxx_2024--privtitle", "tittel": "Innsynssvar, 2024"},  # public title only
+    ]  # priv, named (no xxx_) and unclear (unclear offentlig counts as private): left out
+    for secret in (
+        "secret.example", "u.example", "NOTE-X", "AUTHOR-X", "p.pdf", "2026-01-01",
+        "Innsyn\n", "SECRET-TITLE", "SECRET-DOC", "24/123456", "NAMED-T",
+    ):
         assert secret not in text
 
 
@@ -330,9 +363,7 @@ def test_export_removes_the_link_when_an_entry_becomes_private(sources, tmp_path
 
     ppkilder.cmd_export(TOP, out, dry_run=False)
 
-    assert yaml.safe_load((out / f"{TOP}.yaml").read_text(encoding="utf-8")) == [
-        {"id": "a", "tittel": "A"}
-    ]
+    assert yaml.safe_load((out / f"{TOP}.yaml").read_text(encoding="utf-8")) == []  # emptied
 
 
 def test_export_empty_list_creates_no_file(sources, tmp_path):

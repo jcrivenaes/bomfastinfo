@@ -43,6 +43,14 @@ home = ["HTML", "RSS", "JSON"] # JSON nødvendig for søk
 block = true
 title = true
 
+# Formler i LaTeX: $$ ... $$ eller \[ ... \] for egne linjer, \( ... \) i teksten.
+# Gjøres om til MathML når siden bygges (layouts/_markup/render-passthrough.html).
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [["\\[", "\\]"], ["$$", "$$"]]
+inline = [["\\(", "\\)"]]
+
 [privacy.youTube]
 privacyEnhanced = true
 

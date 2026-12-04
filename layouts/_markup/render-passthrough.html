@@ -1,0 +1,13 @@
+{{- /*
+  Formler skrevet i LaTeX gjøres om til MathML når siden bygges (ingen JavaScript).
+  Avgrensere er satt i hugo.toml: $$ ... $$ eller \[ ... \] (egen linje), \( ... \) (i teksten).
+  Feil i en formel stopper bygget.
+*/ -}}
+{{- $opts := dict "output" "mathml" "displayMode" (eq .Type "block") -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- errorf "Klarte ikke gjøre om formel %q: %s (%s)" $.Inner . $.Position -}}
+  {{- else -}}
+    {{- if eq $.Type "block" -}}<div class="formel">{{ .Value }}</div>{{- else -}}{{ .Value }}{{- end -}}
+  {{- end -}}
+{{- end -}}

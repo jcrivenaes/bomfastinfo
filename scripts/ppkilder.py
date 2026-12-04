@@ -79,7 +79,8 @@ How a .bib entry is read:
               - bomfast-kilder only selects what Paperpile exports, and is not stored.
               - labels starting with _ are control labels, never topics (any case):
                     _PRIVAT   offentlig: nei + arkiv: skip: not in the public list
-                              (export), never sent to archive.org
+                              (export) unless it has offentlig_tittel, never sent
+                              to archive.org
                     _INNSYN   the same as _PRIVAT (documents obtained via innsyn)
                     _ABO      arkiv: skip: paywalled; in the public list with its
                               url, but never archived (a Wayback capture could
@@ -106,8 +107,17 @@ kilder.yaml:
     bytes, sha256, sider, tekst, konvertert, ocr. Other fields (dokument, arkiv, lenker,
     hentet, offentlig, merknad, ...) are yours and are kept on every run. Comments in
     the YAML file are not kept.
-        offentlig: nei   only id and title in the public list (no link), and never
-                         archived.
+        offentlig: nei   left out of the public list, and never archived. To cite
+                         it, add offentlig_tittel (below).
+        offentlig_tittel: <text>
+                         only for offentlig: nei. Set from Paperpile: a line
+                             offentlig: Innsynssvar fra Statens vegvesen, 2022
+                         in the annote field (turn annote on in Paperpile's BibTeX
+                         export settings). Only that line is read; Paperpile wins,
+                         so removing the line removes the field. The entry is then
+                         exported with id and this text as its title, nothing else
+                         (not the real tittel, dokument or any link), and only if the
+                         id starts with xxx_ (the id is public too).
                          Accepted "private" values: nei / no / false. Any other value
                          than ja / yes / true is also treated as private, with a
                          warning. Entries without the field are public.
@@ -135,9 +145,13 @@ Public export (export):
     Writes <out>/<folder>.yaml (default <bomfastinfo>/data/kilder) with only these
     fields per entry: id, tittel, dokument, url, arkiv, lenker, hentet. Technical
     fields, merknad, file paths and your own extra fields are never exported. Every
-    entry is exported, so articles can cite any source with the kilde shortcode:
-      - offentlig: nei (_PRIVAT, _INNSYN): only id, tittel and dokument. The title is
-        public, but never a url, arkiv or lenker. The shortcode shows it as plain text.
+    public entry is exported, so articles can cite it with the kilde shortcode:
+      - offentlig: nei (_PRIVAT, _INNSYN): left out entirely, so neither the title nor
+        the id is in the public repo. Citing it stops the Hugo build (unknown id). With
+        offentlig_tittel and an id starting with xxx_, it is exported as only
+        id + tittel: <offentlig_tittel>, and the shortcode shows that text without a
+        link. Private citekeys should be xxx_<year>--<title>: check and convert report
+        others as CITEKEY, and export leaves them out even with offentlig_tittel.
       - no url, arkiv or lenker (e.g. _NO_URL): exported as usual, and the shortcode
         shows the title as plain text.
     The file is only rewritten when its content changes, and not created at all if the
@@ -255,6 +269,7 @@ FIELD_ORDER = [
     "lenker",
     "hentet",
     "offentlig",
+    "offentlig_tittel",
     "merknad",
     "sider",
     "bytes",
@@ -266,8 +281,9 @@ FIELD_ORDER = [
 
 # Fields that may go into the public export. Everything else stays private.
 EXPORT_FIELDS = ["id", "tittel", "dokument", "url", "arkiv", "lenker", "hentet"]
-# For private entries (offentlig: nei): citable by id, with the title as plain text.
-PRIVATE_EXPORT_FIELDS = ["id", "tittel", "dokument"]
+# Private entries (offentlig: nei) are only exported when they have this field, and
+# then only as id + tittel: <this field>.
+PUBLIC_TITLE = "offentlig_tittel"
 ARCHIVE_SKIP = "skip"
 PRIVATE_VALUES = {"nei", "no", "false"}
 PUBLIC_VALUES = {"ja", "yes", "true"}
@@ -622,7 +638,9 @@ def render_yaml(entries: dict[str, dict]) -> str:
         "# mappe, vedlegg, sider, bytes, sha256, tekst, konvertert, ocr) oppdateres av\n"
         "# skriptet. Øvrige felt (dokument, arkiv, lenker, hentet, merknad, ...) redigeres\n"
         "# her og beholdes.\n"
-        "# offentlig: nei = aldri med i den offentlige lista (export).\n"
+        "# offentlig: nei = ikke med i den offentlige lista (export), med mindre\n"
+        "# offentlig_tittel er satt (fra «offentlig: ...» i annote i Paperpile) og id-en\n"
+        "# starter med xxx_: da eksporteres bare id og den teksten som tittel.\n"
         "# arkiv: skip = archive slår aldri opp eller arkiverer url-en.\n\n"
     )
     return header + yaml.safe_dump(
@@ -957,7 +975,23 @@ def bib_metadata(fields: dict[str, str]) -> dict:
         "forfatter": text("author").replace(" and ", "; "),
         "aar": int(year) if year.isdigit() else year,
         "url": url if url.startswith("http") else "",  # Paperpile can write "undefined"
-    }
+    } | ({PUBLIC_TITLE: t} if (t := annote_public_title(fields.get("annote", ""))) else {})
+
+
+def annote_public_title(annote: str) -> str:
+    """The public title in Paperpile's annote field ("" if none): the quoted text after
+    `offentlig:`, as in  offentlig: "Innsynssvar fra Statens vegvesen, 2022".
+    `offentlig:` must start the field or follow . or ; (the .bib file turns line breaks
+    into spaces). Without quotes, the rest of the field is the title. Nothing else in
+    annote reaches kilder.yaml."""
+    m = re.search(r"(?i)(?:^|[.;])\s*offentlig\s*:\s*", annote)
+    if not m:
+        return ""
+    rest = annote[m.end():]
+    q = re.match(r"``(.*?)''|\"(.*?)\"|\{\"\}(.*?)\{\"\}", rest, re.S)
+    text = next(g for g in q.groups() if g is not None) if q else rest
+    text = unicodedata.normalize("NFC", unlatex(text))
+    return " ".join(text.split())
 
 
 def is_label(label: str, wanted: str) -> bool:
@@ -1009,6 +1043,20 @@ def split_files(field: str) -> list[str]:
 CITEKEY_WORDS = r"[a-z0-9]+(?:_[a-z0-9]+)*"
 CITEKEY_STYLE = re.compile(rf"{CITEKEY_WORDS}_\d{{4}}--{CITEKEY_WORDS}")
 CITEKEY_EXAMPLE = "name_2023--short_title"
+# Private sources (_PRIVAT, _INNSYN) get an anonymous name part, since the id is public
+# once the source is exported (offentlig_tittel) and cited.
+PRIVATE_ID_PREFIX = "xxx_"
+PRIVATE_ID_EXAMPLE = "xxx_2023--short_title"
+
+
+def private_citekey_problem(key: str) -> str | None:
+    """What is wrong with the citekey of a private source, or None."""
+    if key.startswith(PRIVATE_ID_PREFIX):
+        return None
+    return (
+        f"is private (_PRIVAT/_INNSYN), but does not start with {PRIVATE_ID_PREFIX}; "
+        f"expected {PRIVATE_ID_EXAMPLE} (rename it in Paperpile)"
+    )
 
 
 def citekey_problem(key: str) -> str | None:
@@ -1251,6 +1299,8 @@ def apply_metadata(entry: dict, src: Source) -> None:
     for key, value in src.meta.items():
         if value:
             entry[key] = value
+    if not src.meta.get(PUBLIC_TITLE):  # removed from annote in Paperpile
+        entry.pop(PUBLIC_TITLE, None)
     for key, value in (("emneord", src.topics), ("vedlegg", src.attachments)):
         if value:
             entry[key] = value
@@ -1592,6 +1642,8 @@ def cmd_convert(
         for src in scope:
             if why := citekey_problem(src.id):
                 outcome("CITEKEY", src.id, why + "; converted anyway")
+            elif src.private and (why := private_citekey_problem(src.id)):
+                outcome("CITEKEY", src.id, why + "; converted anyway")
             handle(src)
     finally:  # also on Ctrl-C: keep what was converted, conversions are slow
         counts["GONE"] = sum(
@@ -1678,6 +1730,8 @@ def cmd_check(
 
     for src in scope:
         if why := citekey_problem(src.id):
+            report("CITEKEY", src.id, why, issue=False)
+        elif src.private and (why := private_citekey_problem(src.id)):
             report("CITEKEY", src.id, why, issue=False)
         if src.id in foreign:
             report(
@@ -2360,10 +2414,14 @@ def cmd_archive(
 # --------------------------------------------------------------------------- export
 
 
-def private_entry(e: dict) -> dict:
-    """What a private entry (offentlig: nei) shows in the public list: id and title,
-    so articles can cite it, but no url, arkiv, lenker or anything else."""
-    return {k: e[k] for k in PRIVATE_EXPORT_FIELDS if e.get(k) not in (None, "", [])}
+def private_entry(e: dict) -> dict | None:
+    """What a private entry (offentlig: nei) shows in the public list: nothing, or,
+    with offentlig_tittel, only the id and that text as title. Never the real tittel,
+    dokument, url, arkiv, lenker or anything else."""
+    title = e.get(PUBLIC_TITLE)
+    if title in (None, "", []):
+        return None
+    return {"id": e["id"], "tittel": str(title).strip()}
 
 
 def export_entry(e: dict) -> dict:
@@ -2401,14 +2459,24 @@ def cmd_export(folder: str, out_dir: Path, dry_run: bool) -> int:
             warnings += 1
             say(f"WARNING    {eid}: {warning}")
         if not is_public:
-            # Citable by id, but only the title: never a link or anything else.
-            public[eid] = private_entry(e)
-            counts["PRIVATE"] += 1
-            say(
-                f"PRIVATE    {eid}: offentlig: {e.get('offentlig')}; title only",
-                detail=True,
-            )
+            item = private_entry(e)
+            if item is not None and (why := private_citekey_problem(eid)):
+                # The id would be public: leave it out rather than publish a name.
+                warnings += 1
+                say(f"WARNING    {eid}: has {PUBLIC_TITLE}, but the id {why}; left out")
+                item = None
+            if item is None:
+                counts["PRIVATE"] += 1
+                say(f"PRIVATE    {eid}: offentlig: {e.get('offentlig')}; left out", detail=True)
+            else:
+                # Citable by id, with the public title only: never a link or anything else.
+                public[eid] = item
+                counts["PUBLIC TITLE"] += 1
+                say(f"PUBLIC TITLE {eid}: exported as {item['tittel']!r} only", detail=True)
             continue
+        if e.get(PUBLIC_TITLE) not in (None, "", []):
+            warnings += 1
+            say(f"WARNING    {eid}: {PUBLIC_TITLE} is only used for offentlig: nei; ignored")
         item = export_entry(e)
         public[eid] = item
         if not ({"url", "arkiv", "lenker"} & set(item)):
@@ -2443,7 +2511,8 @@ def cmd_export(folder: str, out_dir: Path, dry_run: bool) -> int:
                 + ("that would be written" if dry_run else "written")
                 + " to the public list",
             ),
-            ("PRIVATE", "offentlig: nei, exported with the title only (no link)"),
+            ("PRIVATE", "offentlig: nei, left out of the public list"),
+            ("PUBLIC TITLE", "offentlig: nei, exported with offentlig_tittel only (no link)"),
             ("NO LINK", "no url, arkiv or lenker, exported without a link"),
             ("ARKIV SKIP", "exported, but arkiv left out (arkiv: skip)"),
         ],

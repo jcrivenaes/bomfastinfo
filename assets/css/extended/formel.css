@@ -1,0 +1,8 @@
+/* Formler (LaTeX → MathML, se layouts/_markup/render-passthrough.html) */
+.post-content .formel {
+  margin: 1.2em 0;
+  padding: 0.3em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 1.15em;
+}

@@ -397,7 +397,8 @@ def test_private_label(sources, pp, conversions):
     ppkilder.cmd_export("001_ntp", out_dir, dry_run=False)
     public = (out_dir / "001_ntp.yaml").read_text()
     assert "avis.example" not in public
-    assert exported(out_dir)["artikkel"] == {"id": "artikkel", "tittel": "Betalingsmur"}
+    assert "artikkel" not in exported(out_dir)  # private: left out entirely
+    assert "Betalingsmur" not in public
     assert exported(out_dir)["rapport"]["url"] == "https://example.no/r"
 
 
@@ -426,8 +427,8 @@ def test_private_label_on_a_duplicate_citekey_still_counts(
     assert "METADATA   artikkel: skipped in the .bib file, but its control labels" in out
     out_dir = sources.parent / "data"
     ppkilder.cmd_export("001_ntp", out_dir, dry_run=False)
-    assert set(exported(out_dir)["artikkel"]) <= {"id", "tittel"}  # no link left
-    assert "avis.example" not in (out_dir / "001_ntp.yaml").read_text()
+    out_file = out_dir / "001_ntp.yaml"
+    assert not out_file.exists() or "artikkel" not in out_file.read_text()  # left out
 
 
 def test_private_label_counts_when_the_only_source_is_a_duplicate(
@@ -516,7 +517,63 @@ def test_innsyn_label_is_private(sources, pp, conversions, capsys):
     ppkilder.cmd_export("001_ntp", out_dir, dry_run=False)
     public = exported(out_dir)
     assert "url" in public["rapport"]
-    assert set(public["innsyn"]) <= {"id", "tittel"}  # citable, but no link
+    assert "innsyn" not in public  # private: left out entirely
+
+    e["offentlig_tittel"] = "Innsynssvar, 2022"
+    ppkilder.write_yaml(sources / "001_ntp" / "kilder.yaml", {**entries(sources), "innsyn": e})
+    capsys.readouterr()
+    ppkilder.cmd_export("001_ntp", out_dir, dry_run=False)
+    assert "innsyn" not in exported(out_dir)  # the id does not start with xxx_
+    assert "WARNING    innsyn: has offentlig_tittel, but the id is private" in (
+        capsys.readouterr().out
+    )
+
+
+def test_private_citekey_without_xxx_is_reported(sources, pp, conversions, capsys):
+    pp.add("navn_2024--svar", labels=["_INNSYN"])
+    pp.add("xxx_2024--svar", labels=["_PRIVAT"])
+    pp.add("navn_2024--rapport")
+
+    convert(pp)
+
+    out = capsys.readouterr().out
+    assert "CITEKEY    navn_2024--svar: is private (_PRIVAT/_INNSYN)" in out
+    assert "xxx_2024--svar: is private" not in out
+    assert "navn_2024--rapport: is private" not in out
+
+
+def test_public_title_from_annote(sources, pp, conversions):
+    pp.add(
+        "xxx_2022--svar",
+        labels=["_INNSYN"],
+        title="Sv: 24/123456-1 - Hemmelig",
+        url="https://example.no/hemmelig",
+        annote="Lest 2024.\noffentlig: ``Email svar fra Statens Vegvesen 2022 no 3''\nprivat notat",
+    )
+    out_dir = sources.parent / "data"
+
+    convert(pp)
+    ppkilder.cmd_export("001_ntp", out_dir, dry_run=False)
+
+    e = entries(sources)["xxx_2022--svar"]
+    assert e["offentlig_tittel"] == "Email svar fra Statens Vegvesen 2022 no 3"
+    assert exported(out_dir) == {
+        "xxx_2022--svar": {
+            "id": "xxx_2022--svar",
+            "tittel": "Email svar fra Statens Vegvesen 2022 no 3",
+        }
+    }
+    text = (out_dir / "001_ntp.yaml").read_text()
+    for secret in ("Hemmelig", "123456", "example.no", "Lest", "privat notat"):
+        assert secret not in text
+
+    del pp.items["xxx_2022--svar"]["annote"]  # removed in Paperpile
+    pp.write()
+    convert(pp)
+    ppkilder.cmd_export("001_ntp", out_dir, dry_run=False)
+
+    assert "offentlig_tittel" not in entries(sources)["xxx_2022--svar"]
+    assert "xxx_2022--svar" not in (out_dir / "001_ntp.yaml").read_text()
 
 
 def test_subscription_label_exports_without_archive(sources, pp, conversions):

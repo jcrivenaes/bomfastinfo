@@ -2,9 +2,21 @@
 # Offentlig kildeliste, generert av scripts/ppkilder.py export fra den private
 # 006_div_offentlige_rapporter/kilder.yaml. Ikke rediger her; endringer overskrives.
 
+- id: hagen_etal_2010--temarapport_tunneler
+  tittel: Tunneler i Oslo og Akershus (temarapport)
+  url: https://kudos.dfo.no/dokument/5cc63a24-f369-4295-baae-8a248ed02288/filer/f9c1dbc6-9782-4153-a203-bfc64fa7480b.pdf
+- id: nv_2026--kvartalsrapport_q1_2026
+  tittel: Kvartalsrapport 1.kvartal 2026
+  url: https://www.nyeveier.no/media/g53nx4nz/kvartalsrapport-foerste-kvartal-2026.pdf
 - id: regjeringen_2015--paa_rett_vei
   tittel: Stortingsmelding St. 25, ``På rett vei'' 2014-2015
   url: https://www.regjeringen.no/no/dokumenter/meld.-st.-25-2014-2015/id2406847/
+- id: regjeringen_2021--rundskriv_r_samf_oko_analyser
+  tittel: Prinsipper og krav ved utarbeidelse av samfunnsøkonomiske analyser - Rundskriv R
+  url: https://www.regjeringen.no/globalassets/upload/fin/vedlegg/okstyring/rundskriv/faste/r_109_2021.pdf
 - id: riksrevisjonen_2023--kvalitet_drift_vedlikehold_veier
   tittel: Kvalitet og effektivitet i drift og vedlikehold av riks- og fylkesveier
   url: https://www.riksrevisjonen.no/globalassets/rapporter/NO-2022-2023/drift-og-vedlikehold-av-riks--og-fylkesveier.pdf
+- id: svv_2025--effekt_6_dot_8_user_manual
+  tittel: Brukerveiledning EFFEKT 6.8
+  url: https://kudos.dfo.no/dokument/1c74c894-ef6f-4ef3-a722-1b0504770c56/filer/03cfefb1-0885-47b9-96f8-7fb9a6c3b6c5.pdf
