@@ -5,6 +5,8 @@
     {{< kilde "fagrapport_stoy" >}}                      lenketekst = tittel, dokument eller id
     {{< kilde "fagrapport_stoy" "støyrapporten" >}}      egen lenketekst
     {{< kilde id="ntp_2018_2029" side="112" >}}          hopper til PDF-side 112, legger til «s. 112»
+    {{< kilde id="ntp_2018_2029" side="112" tekst="om lag 54 milliarder" >}}
+                                                         klikkbar setning; hopper til s. 112 uten «s. 112» i teksten
     {{< kilde id="verdikart" prosjekt="101_hordfast" >}} når samme id finnes i flere prosjekt
     {{< kilde id="fagrapport_stoy" arkiv="nei" >}}       uten «(arkivert)»-lenken
 
@@ -60,7 +62,8 @@
   {{- $label := $text | default $e.tittel | default $e.dokument | default $id -}}
   {{- $anchor := "" -}}
   {{- if $page -}}
-    {{- $label = printf "%s, s. %s" $label $page -}}
+    {{- /* Med egen lenketekst (klikkbar setning) hopper lenken til siden uten «, s. N» i teksten. */ -}}
+    {{- if not $text -}}{{- $label = printf "%s, s. %s" $label $page -}}{{- end -}}
     {{- $anchor = printf "#page=%s" $page -}}
   {{- end -}}
   {{- $title := delimit (slice $e.dokument $e.tittel) " – " -}}

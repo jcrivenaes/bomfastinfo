@@ -71,14 +71,41 @@ Example: `regjeringen_2017--ntp_2018_2029`. Set the URL in Paperpile too.
 
 | Label | Effect |
 |---|---|
-| `_PRIVAT` | Only id and title in the public list, no link; never archived (`offentlig: nei`, `arkiv: skip`) |
+| `_PRIVAT` | Not in the public list (unless it has `offentlig_tittel`); never archived (`offentlig: nei`, `arkiv: skip`) |
 | `_INNSYN` | Same as `_PRIVAT` (documents obtained via innsyn) |
 | `_ABO` | Paywalled: in the public list with its URL, but never archived |
 | `_NO_URL` | No URL on purpose. `check` stops reporting it |
 
-Sources with `_PRIVAT`, `_INNSYN` or `_NO_URL` can still be cited in articles: the
-`kilde` shortcode shows their title as plain text, without a link. **The title of a
-private source is public**, so give it a title in Paperpile that is fine to publish.
+Sources with `_NO_URL` can be cited in articles: the `kilde` shortcode shows their
+title as plain text, without a link.
+
+Private sources (`_PRIVAT`, `_INNSYN`) are **left out of the public list entirely**:
+neither the id nor the title reaches bomfastinfo. Citing one stops the Hugo build
+(unknown id). To cite one:
+
+1. Give it a citekey starting with `xxx_`, e.g. `xxx_2022--sotra_dv_innsyn_no2`.
+   `check` and `convert` report private citekeys without it as `CITEKEY`.
+2. Write a neutral title **in quotes** after `offentlig:` in the **annote** field in
+   Paperpile (turn on `annote` in Paperpile's BibTeX export settings):
+
+   ```text
+   offentlig: "Innsynssvar fra Statens vegvesen, 2022"
+   ```
+
+   It can stand anywhere in annote, also on its own line after a note, but only once
+   (and "ikke offentlig:" does not count). Only the quoted text is read; the rest of
+   annote never leaves the .bib file.
+   The quotes are required, because the .bib file turns line breaks into spaces, so
+   only the quotes show where the title ends. Without matching quotes (or with
+   empty ones) no title is used, and `convert`/`check` print a `WARNING`.
+   `convert` copies the title to `offentlig_tittel` in the private `kilder.yaml`.
+   Remove the line in Paperpile, and the field goes too.
+
+Export then writes only `id` and `tittel: <offentlig_tittel>`, and the shortcode shows
+that text without a link. **The id and `offentlig_tittel` are public**, so keep names,
+case numbers and the like out of both. Without the `xxx_` prefix, export leaves the
+entry out (with a warning) even if it has `offentlig_tittel`. `offentlig_tittel` on a
+public entry is ignored, with a warning.
 
 **Removing a label does not undo its effect.** To make a source public again, edit
 `offentlig` / `arkiv` in the private `kilder.yaml` by hand.

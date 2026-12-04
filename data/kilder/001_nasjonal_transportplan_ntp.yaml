@@ -38,6 +38,13 @@
 - id: regjeringen_2025--ntp_2026_2036
   tittel: Nasjonal transportplan 2025–2036
   url: https://www.regjeringen.no/contentassets/aaee20cf5a9e468ea97fd51638c42407/no/pdfs/stm202320240014000dddpdfs.pdf
+- id: sd_2024--ntp2029_oppdragsbrev_2024_09_24
+  tittel: Oppdrag om forbedring av det faglige grunnlaget for å vurdere fremtidig transportetterspørsel
+    og måloppnåelse
+  url: https://www.regjeringen.no/contentassets/366d1304e9f040db98e3b038cc8b3ceb/ntp-oppdrag-nr.-1-2024-metode-forbedring-av-det-faglige-grunnlaget-for-a-vurdere-fremtidig-transportettersporsel-og-maloppnaelse.pdf
+- id: sd_2026--ntp2029_oppdrag6_2026_11_18
+  tittel: Nasjonal transportplan 2029–2040 – Oppfølgende utredningsoppdrag (18 nov. 2026)
+  url: https://www.regjeringen.no/globalassets/departementene/sd/ntp/ntp-20292040/oppfolgende-utredningsoppdrag.pdf
 - id: stortinget_2005--ntp_2006_2015_stbehandling
   tittel: Nasjonal transportplan 2006-2015 Stortingsbehandling
   url: https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2003-2004/inns-200304-240.pdf
@@ -62,6 +69,24 @@
 - id: stortinget_2025--ntp_2025_2036_spm_stortinget
   tittel: Nasjonal transportplan 2025–2036 Spørsmål fra Stortinget
   url: https://www.regjeringen.no/no/tema/transport-og-kommunikasjon/nasjonal-transportplan/ntp-2025-2036-i-arbeid/artikler-2024/sporsmal-fra-stortinget-om-nasjonal-transportplan-20252036/id3035645/
+- id: svv_2023--vedlikeholdsetterslep_fylkesveier
+  tittel: Vedlikeholdsetterslep fylkesveg – vurdering av utvikling 2014-2021
+  url: https://web.archive.org/web/20240307043250if_/https://www.vegvesen.no/globalassets/fag/fokusomrader/nasjonal-transportplan-ntp/2025-2036/vedlegg-7-etterslep-fv.pdf
+- id: toi_2024--makromodellen_noreg2_videreutv_lavutslipp
+  tittel: Videreutvikling av makromodellen NOREG 2 for analyser av omstilling til lavutslippssamfunnet
+    2050 - Nye modelleringsmuligheter
+  url: https://www.regjeringen.no/contentassets/e72f14e512024259989c7ee831f461a1/vedlegg-1-videreutvikling-av-makromodellen-noreg-2-for-analyser-av-omstilling-til-lavutslippssamfunnet-2050.pdf
+- id: toi_2025--kostnmodeller_transport_logistikk_basis_2023
+  tittel: Kostnadsmodeller for transport og logistikk. Basisår 2023
+  url: https://www.regjeringen.no/contentassets/e72f14e512024259989c7ee831f461a1/vedlegg-3-kostnadsmodeller-transport-logistikkmodell.pdf
+- id: toi_2025--ntp2029_kostnbaner_alt_drivlinjer
+  tittel: 'Kostnadsbaner for alternative drivlinjer i et framtidsperspektiv : Underlag til en backcastingsprosess
+    fram mot 2050'
+  url: https://www.regjeringen.no/contentassets/e72f14e512024259989c7ee831f461a1/vedlegg-4-kostnadsbaner-for-alternative-drivlinjer.pdf
+- id: toi_2025--ntp2029_vedlegg_karbonoytral_transportsektor_2050
+  tittel: 'Metoder, prosesser og eksempelberegninger for å analysere strategier mot en karbonnøytral transportsektor
+    i 2050 : Nye modelleringsmuligheter'
+  url: https://www.regjeringen.no/contentassets/e72f14e512024259989c7ee831f461a1/vedlegg-2-metoder-prosesser-og-eksempelberegninger.pdf
 - id: trace_2026--transport_vs_natur_for_ntp2029
   tittel: Transport 2050-utredninger 2026. Kunnskapsgrunnlag for natur-, miljø- og arealeffektiv transportutvikling
   url: https://api.nva.unit.no/publication/019e16db030f-bf82e107-ef77-4757-bcb5-5b2f41348d24

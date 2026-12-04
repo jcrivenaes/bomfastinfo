@@ -16,7 +16,6 @@ description:
   "Større norske veiprosjekter sprekker ikke bare litt – de sprekker systematisk! En
   gjennomgang av ferdigstilte og pågående prosjekter."
 featured: true
-weight: 1
 oppsummering: |
   - Store norske veiprosjekter sprekker **systematisk** i kostnad, ikke bare av og til
     – gjennomgangen dekker både ferdigstilte og pågående prosjekter.
