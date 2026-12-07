@@ -10,15 +10,16 @@ En vei er ikke ferdig betalt når snora er klippet. Den skal brøytes, lyses opp
 inspiseres, repareres og etter hvert delvis bygges om, i hundre år. Statens vegvesen
 regner med at dette koster rundt 170–210 millioner kroner i året for hele Hordfast. Det
 er omtrent det samme som Vegvesenets egen tommelfingerregel gir for Bjørnafjordbroen
-alene. Vi kommer til om lag 380–690 millioner i året, altså 2–4 ganger så mye. Den nedre enden er det middels
-nivået i vårt eget overslag, og den øvre bygger på danske anslag for Kattegat, som også omfatter drift av bomanlegg.
-Kontraktsprisen for Sotrasambandet, en av få markedspriser vi har, gir om lag 400–700 millioner, avhengig av hvor mange år
-betalingen dekker. Det er nesten nøyaktig det samme spennet.
+alene. Vi kommer til om lag 380–555 millioner i året, altså 2–3 ganger så mye. Spennet går fra det middels til det
+høye nivået i vårt eget overslag. Danske anslag for Kattegat, regnet over hele levetiden og uten drift av bomanlegg, gir om
+lag 535 millioner og ligger innenfor.
 Spennet rommer ikke alle tallene vi har funnet: Satsene fra Storebælt gir 250–410 millioner (385–625 målt mot det opprinnelige anleggsbudsjettet), satsene fra Rogfast 315–405, og det
 laveste overslaget vårt 215. Det siste ligger nær Vegvesenets tall, men krever at alle delene blir billige samtidig.
-Den andre veien går det også: Legger vi til et tillegg for flytebroen og en margin for uforutsette rehabiliteringer, slik
-Lærdalstunnelen og flytebroene i Washington har hatt, kommer vi til om lag 745 millioner. Det er vår vurdering, ikke et
-erfaringstall, men det viser at den øvre enden av spennet ikke er ytterliggående. I denne artikkelen ser vi på hvorfor tallet er så lavt, og hva det
+Den andre veien går det også: Kontraktsprisen for Sotrasambandet, en av få markedspriser vi har, gir om lag 400–700
+millioner, avhengig av hvor mange år betalingen dekker. Kattegat-anslaget med drift av bomanlegg gir 690. Legger vi til et
+tillegg for flytebroen og en margin for uforutsette rehabiliteringer, slik Lærdalstunnelen og flytebroene i Washington har
+hatt, kommer vi til om lag 745 millioner. Det siste er vår vurdering, ikke et erfaringstall, men til sammen viser tallene at
+den øvre enden av spennet heller er forsiktig enn ytterliggående. I denne artikkelen ser vi på hvorfor tallet er så lavt, og hva det
 betyr for regnestykket.
 
 ## Oppsummert: k-faktorene
@@ -36,7 +37,7 @@ ganger Vegvesenets 170–210 millioner det er. Radene er gruppert etter anlegg, 
 | Kontrakt 2022, driftsstandard (25 eller 15 år) | Kontraktspris | 0,94–1,56 | 410–685 | 2,0–4,0 |
 | **[Ryfast og Eiganes](#ryfast-og-eiganestunnelen)**, tunneler | | | | |
 | KS2, ved vedtaket | Anslag | 0,68–0,83 | 300–365 | 1,4–2,1 |
-| Menon, etterevaluering | Erfaringstall | 1,28–1,56 | 560–685 | 2,7–4,0 |
+| Menon, etterevaluering | Nyere modellanslag | 1,28–1,56 | 560–685 | 2,7–4,0 |
 | **[Rogfast](#rogfast)**, undersjøisk tunnel, brutto | | | | |
 | Samferdselsministeren 2023 | Anslag | 0,72–0,92 | 315–405 | 1,5–2,4 |
 | **[Storebælt](#k-faktoren-for-storebælt)**, hele forbindelsen, også jernbane og bomanlegg | | | | |
@@ -59,9 +60,10 @@ ganger Vegvesenets 170–210 millioner det er. Radene er gruppert etter anlegg, 
 | [Høyt med tillegg](#summen) | Vår vurdering | 1,69 | ca. 745 | 3,5–4,4 |
 {.tabell-liten}
 
-Spennet vårt på 380–690 millioner går fra det middels nivået i vårt eget overslag til Kattegat-satsen regnet over hele
-levetiden. Storebælt, Sotra-kontrakten og Menons etterevaluering av Ryfast bygger på hva drift faktisk har kostet, eller
-hva en entreprenør krever. Alle tre ligger over Vegvesenets anslag.
+Spennet vårt på 380–555 millioner går fra det middels til det høye nivået i vårt eget overslag. Kattegat-satsen regnet
+over hele levetiden ligger innenfor når vi trekker ut drift av bomanlegg (535), og over med (690). Storebælt bygger på hva drift faktisk har kostet, og Sotra-kontrakten på hva en entreprenør krever. Begge ligger
+over Vegvesenets anslag. Det gjør også Menons etterevaluering av Ryfast, som er et modellanslag bygget på Vegvesenets nyere
+analyser av andre tunnelprosjekter.
 
 Radene er ikke helt like. Noen gjelder bare tunneler eller bare broer, noen har med jernbane eller bomanlegg, og noen er
 brutto der Vegvesenets tall er netto. Spennet for Ryfast og Eiganes avhenger av om D&V-tallene er med mva. Alle beløpene
@@ -71,7 +73,8 @@ annen måte. Forbeholdene står under hvert eksempel.
 Tar vi bort bomanlegget, tilsvarer [Kattegat-satsen over hele levetiden](#forbehold) om lag 1,21 %, eller 535 millioner for
 Hordfast. Det er litt under vårt høye overslag. Ingen av dem har med ekstra kostnader for en flytebro i saltvann.
 
-Uplanlagte utgifter er ikke med i noen av radene. Rehabiliteringen av [Lærdalstunnelen](#lærdalstunnelen) alene
+Uplanlagte utgifter er bare med i den nederste raden, høyt med tillegg, som en margin på 0,25 % av byggekostnaden i
+året. Rehabiliteringen av [Lærdalstunnelen](#lærdalstunnelen) alene
 tilsvarer 2,70–3,00 % av byggekostnaden i året.
 
 ## Hva er drift, vedlikehold og reinvesteringer?
@@ -365,7 +368,7 @@ ikke brukt en prosentsats av investeringen. De har regnet kostnad per løpemeter
 Vegvesenets egne samfunnsøkonomiske analyser til NTP 2025–2036, med E134
 Oslofjordforbindelsen og E134 Røldal–Seljestad som utgangspunkt. Som kontroll har de
 sammenlignet med E39 Vik–Molde, og der kom de til en noe høyere årlig kostnad enn for
-Ryfast. Med andre ord gir Vegvesenets nyere erfaringstall omtrent dobbelt så høy D&V som
+Ryfast. Med andre ord gir Vegvesenets nyere anslag omtrent dobbelt så høy D&V som
 det kvalitetssikrerne la til grunn i 2011–2012.
 
 Den høyere D&V-kostnaden
@@ -394,7 +397,7 @@ og 1,6 % med Menons tall. Måler vi KS2-tallet mot den opprinnelige styringsramm
 
 Uansett avgrensning er poenget det samme. Det er samme type anlegg som
 tunneldelen av Hordfast. Forutsetningen om drift og vedlikehold ved vedtaket var omtrent
-halvparten av det en etterevaluering med nyere erfaringstall kom fram til. Anleggene er
+halvparten av det en etterevaluering med nyere anslag kom fram til. Anleggene er
 nye, og Ryfast har to løp. Det er altså ikke gamle tunneler med etterslep som trekker
 tallet opp.
 
@@ -934,7 +937,7 @@ tallene tilsier: 250–410 millioner med Storebælt-satsene, eller 385–625 må
 
 Begge tilleggene er skjønn. Resultatet, om lag 745 millioner i året, ligger likevel nær andre øvre tall vi har funnet:
 COST 345-behovet overført til hele Hordfast (705–750), Sotra-kontrakten (685) og Kattegat regnet over hele levetiden (690).
-Den øvre enden av spennet vårt, 690 millioner, er derfor ikke ytterliggående.
+Den øvre enden av spennet vårt, 555 millioner, er derfor heller forsiktig.
 
 Tre forbehold hører med:
 
@@ -1072,9 +1075,9 @@ kan avklare det selv ved å legge fram EFFEKT-beregningen, brosatsene og vedlegg
 
 ### Regningen
 
-Sammenligner vi spennet vårt på 380–690 millioner kroner i året direkte med Vegvesenets 170–210 millioner, er forskjellen
-**170–520 millioner i året**. Men vårt tall er brutto og Vegvesenets er netto. Trekker vi fra de om lag 30 millionene for
-strøm og ferjekaier, blir forskjellen **140–490 millioner**. Det bruker vi videre. Over 100 år er det 14–49 milliarder
+Sammenligner vi spennet vårt på 380–555 millioner kroner i året direkte med Vegvesenets 170–210 millioner, er forskjellen
+**170–385 millioner i året**. Men vårt tall er brutto og Vegvesenets er netto. Trekker vi fra de om lag 30 millionene for
+strøm og ferjekaier, blir forskjellen **140–355 millioner**. Det bruker vi videre. Over 100 år er det 14–36 milliarder
 2023-kroner, uten rente.
 
 ### Netto nytte
@@ -1095,16 +1098,22 @@ billigste (C3-D2) alternativ blir da slik, i milliarder 2023-kroner:
 | Netto nytte i fagrapporten | −2,0 | +0,2 |
 | Med D&V på 215 mill. (lavt) | ca. −1,5 | ca. −0,1 |
 | Med D&V på 380 mill. (middels) | ca. −4,5 | ca. −3,1 |
-| Med D&V på 690 mill. (øvre ende) | ca. −10,1 | ca. −8,7 |
+| Med D&V på 555 mill. (høyt) | ca. −7,7 | ca. −6,2 |
+| Med D&V på 745 mill. (høyt med tillegg) | ca. −11,1 | ca. −9,7 |
 {.tabell-liten}
 
 Vi har brukt samme D&V-tall for begge alternativene, selv om det billigste har mindre tunnel. Restverdien er ikke
 endret. Ville høyere D&V også etter 40 år redusert den, blir netto nytte lavere enn vist.
 
+Her bruker vi nivåene fra overslaget nedenfra, ikke Kattegat-satsen for hele levetiden. De 690 millionene er et snitt
+over 100 år og omfatter drift av bomanlegg. Begge deler passer dårlig i en analyse over 40 år uten bompenger. Også
+overslaget nedenfra er et jevnt årlig beløp. Reinvesteringene kommer for en stor del sent, og regnet med en
+kostnadsprofil år for år ville virkningen på netto nytte blitt noe mindre enn tabellen viser.
+
 Med det lave overslaget endrer altså netto nytte seg lite. Med det middels overslaget er den negativ for begge alternativene, også det
 som fagrapporten har så vidt i pluss. Bildet er et annet hvis ferjene i alternativet uten Hordfast går på LNG. Da er netto nytte for C2-D1
 {{< kilde id="svv_2024--hfast_regplan_prissette_konsekvenser" side="34" tekst="+6,7 milliarder" >}}.
-Den ville vært om lag +4 milliarder med middels D&V, og om lag −1,4 milliarder i øvre ende. Bompenger er ikke regnet med i noen av
+Den ville vært om lag +4 milliarder med middels D&V, +1 milliard med høyt og −2,4 milliarder med høyt med tillegg. Bompenger er ikke regnet med i noen av
 tallene. De gir mindre trafikk og dermed lavere nytte.
 
 Nytten av Hordfast avhenger av mye mer enn D&V, blant annet trafikken, byggekostnaden og det som ikke kan måles i kroner. Det har vi skrevet om i
@@ -1140,14 +1149,15 @@ Få av tallene dekker de store reinvesteringene etter 50 år. De fleste er snitt
 går lenger. Snittet er 562 millioner danske kroner i året over 40 år og 612 millioner over 100 år, når vi lar tallet for
 «etter 60 år» gjelde ut perioden. Det er 9 % mer. Regner vi på samme måte for hele levetiden, stiger
 Kattegat-satsen for hele prosjektet fra 1,44 til 1,57 %. Overført til Hordfast gir det om lag 690 millioner kroner i året.
-Det er den øvre enden av spennet vårt. Den nedre, 380 millioner, er det middels nivået i overslaget nedenfra.
-Kontraktsprisen for Sotrasambandet gir nesten det samme spennet: En k-faktor på 1,6 % gir om lag 700 millioner kroner i året for
+Det ligger over spennet vårt på 380–555 millioner, som går fra det middels til det høye nivået i overslaget nedenfra.
+Også kontraktsprisen for Sotrasambandet går høyere: En k-faktor på 1,6 % gir om lag 700 millioner kroner i året for
 Hordfast, og 0,9 %, om betalingen dekker 25 år, om lag 400 millioner.
 
-Den øvre enden omfatter drift av
+Kattegat-tallet omfatter drift av
 {{< kilde id="sund_baelt_2018--kattegat_dv_veiforbindelse" side="1" tekst="betalingsanlegg" >}}, som ikke er med i Vegvesenets tall. Hvor mye det
-utgjør på Kattegat, er ikke oppgitt. Er andelen av driften den samme som på Storebælt (91 av 204 millioner), blir den øvre enden
+utgjør på Kattegat, er ikke oppgitt. Er andelen av driften den samme som på Storebælt (91 av 204 millioner), blir det
 om lag 535 millioner i stedet for 690. Det er et grovt anslag, for betalingsanlegget vokser ikke i takt med lengden på forbindelsen.
+Derfor bruker vi ikke 690 som øvre ende av spennet.
 
 Også Sund & Bælts tall bygger på planer for 50 år. For en flytebro i saltvann kan tillegget bli større:
 {{< kilde id="svv_2024--hfast_regplan_design_bjf_bridge" side="37" tekst="Toppkjettingene og stålwirene skal skiftes ut én gang" >}},
@@ -1189,6 +1199,6 @@ oss. Viser de at flytebroen er vurdert særskilt, kan noe av kritikken i denne a
 
 [^ferjekai]: Regnet som for Vegvesenets nåverdi: 0,46 × 1,32 / 19,79 ≈ 0,03 milliarder kroner i året. Beløpet er i 2022-kroner, og rapporten oppgir ikke entydig hvilket år det er diskontert til.
 
-[^nytte]: Annuitetsfaktoren 19,79 delt på 1,04⁷ ≈ 1,32 gir 15,0. Med skattekostnad blir det 18,0. Netto nytte for C3-D2 er 0,16 milliarder før avrunding. For C2-D1 er forskjellen mot Vegvesenets 210 millioner, etter fradraget på 30 millioner, 140 millioner med middels D&V (140 × 18,0 ≈ 2,5 milliarder) og 450 millioner i øvre ende (8,1 milliarder). For C3-D2, mot 170 millioner, er den 180 millioner (3,2 milliarder) og 490 millioner (8,8 milliarder).
+[^nytte]: Annuitetsfaktoren 19,79 delt på 1,04⁷ ≈ 1,32 gir 15,0. Med skattekostnad blir det 18,0. Netto nytte for C3-D2 er 0,16 milliarder før avrunding. For C2-D1 er forskjellen mot Vegvesenets 210 millioner, etter fradraget på 30 millioner, 140 millioner med middels D&V (140 × 18,0 ≈ 2,5 milliarder), 315 millioner med høyt (5,7 milliarder) og 505 millioner med høyt med tillegg (9,1 milliarder). For C3-D2, mot 170 millioner, er den 180 millioner (3,2 milliarder), 355 millioner (6,4 milliarder) og 545 millioner (9,8 milliarder).
 
 [^ssb]: Årsgjennomsnitt fra SSB. [Byggekostnadsindeksen for veganlegg, tabell 08658](https://www.ssb.no/statbank/table/08658): 69,3 (2016), 71,8 (2017), 94,4 (2022) og 97,1 (2023). [Kostnadsindeksen for drift og vedlikehold av veger, tabell 08660](https://www.ssb.no/statbank/table/08660): 67,2, 70,3, 92,9 og 96,4. [Konsumprisindeksen, tabell 14711](https://www.ssb.no/statbank/table/14711): 75,2, 76,6, 89,2 og 94,1.

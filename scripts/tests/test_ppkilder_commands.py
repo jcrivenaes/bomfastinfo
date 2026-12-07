@@ -576,6 +576,46 @@ def test_public_title_from_annote(sources, pp, conversions):
     assert "xxx_2022--svar" not in (out_dir / "001_ntp.yaml").read_text()
 
 
+def test_public_title_on_own_line_after_note(sources, pp, conversions, capsys):
+    pp.add(
+        "xxx_2022--svar",
+        labels=["_INNSYN"],
+        title="Hemmelig",
+        annote='Internt notat uten punktum\noffentlig: "Nøytral tittel"',
+    )
+    out_dir = sources.parent / "data"
+
+    convert(pp)
+    ppkilder.cmd_export("001_ntp", out_dir, dry_run=False)
+
+    assert "WARNING" not in capsys.readouterr().out
+    assert exported(out_dir) == {
+        "xxx_2022--svar": {"id": "xxx_2022--svar", "tittel": "Nøytral tittel"}
+    }
+    assert "Internt" not in (out_dir / "001_ntp.yaml").read_text()
+
+
+@pytest.mark.parametrize(
+    "annote",
+    [
+        "offentlig: Neutral public title\nINTERNAL-NOTE",
+        'offentlig: "Neutral public title\nINTERNAL-NOTE',
+    ],
+)
+def test_unquoted_public_title_is_not_exported(sources, pp, conversions, capsys, annote):
+    pp.add("xxx_2022--svar", labels=["_INNSYN"], title="Hemmelig", annote=annote)
+    out_dir = sources.parent / "data"
+
+    convert(pp)
+    out = capsys.readouterr().out
+    ppkilder.cmd_export("001_ntp", out_dir, dry_run=False)
+
+    assert "WARNING    xxx_2022--svar: annote has offentlig:, but" in out
+    assert "offentlig_tittel" not in entries(sources)["xxx_2022--svar"]
+    text = (out_dir / "001_ntp.yaml").read_text() if (out_dir / "001_ntp.yaml").exists() else ""
+    assert "INTERNAL-NOTE" not in text and "xxx_2022--svar" not in text
+
+
 def test_subscription_label_exports_without_archive(sources, pp, conversions):
     pp.add("abo", labels=["_abo"], url="https://avis.example/sak")
 

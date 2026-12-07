@@ -110,10 +110,11 @@ kilder.yaml:
         offentlig: nei   left out of the public list, and never archived. To cite
                          it, add offentlig_tittel (below).
         offentlig_tittel: <text>
-                         only for offentlig: nei. Set from Paperpile: a line
-                             offentlig: Innsynssvar fra Statens vegvesen, 2022
+                         only for offentlig: nei. Set from Paperpile: a quoted
+                             offentlig: "Innsynssvar fra Statens vegvesen, 2022"
                          in the annote field (turn annote on in Paperpile's BibTeX
-                         export settings). Only that line is read; Paperpile wins,
+                         export settings). Only the quoted text is read; without
+                         matching quotes there is no title (WARNING). Paperpile wins,
                          so removing the line removes the field. The entry is then
                          exported with id and this text as its title, nothing else
                          (not the real tittel, dokument or any link), and only if the
@@ -978,20 +979,58 @@ def bib_metadata(fields: dict[str, str]) -> dict:
     } | ({PUBLIC_TITLE: t} if (t := annote_public_title(fields.get("annote", ""))) else {})
 
 
+# `offentlig:` anywhere in annote, as a word of its own. Line breaks are gone in the
+# .bib file, so it cannot be tied to the start of a line. "ikke offentlig:" (and the
+# like) is a note, not a title.
+PUBLIC_TITLE_MARK = re.compile(r"(?i)(?<![\w-])offentlig\s*:\s*")
+PUBLIC_TITLE_NEGATION = re.compile(r"(?i)(?:^|\W)(?:ikke|ikkje|not)\s*$")
+PUBLIC_TITLE_QUOTED = re.compile(r"``(.*?)''|\"(.*?)\"|\{\"\}(.*?)\{\"\}", re.S)
+PUBLIC_TITLE_EXAMPLE = "offentlig: \"Innsynssvar fra Statens vegvesen, 2022\""
+
+
+def _annote_public_title(annote: str) -> tuple[str, str | None]:
+    """(public title, problem). The title must be quoted, so it is clear where it ends:
+    annote is free text, and the .bib file turns line breaks into spaces. Anything
+    unclear gives "" and a problem, so a private note is never exported."""
+    marks = [
+        m
+        for m in PUBLIC_TITLE_MARK.finditer(annote)
+        if not PUBLIC_TITLE_NEGATION.search(annote[: m.start()])
+    ]
+    if not marks:
+        return "", None
+    if len(marks) > 1:
+        return "", (
+            f"annote has offentlig: {len(marks)} times; no public title is used. "
+            f"Keep one {PUBLIC_TITLE_EXAMPLE} in Paperpile"
+        )
+    m = marks[0]
+    q = PUBLIC_TITLE_QUOTED.match(annote, m.end())
+    raw = next(g for g in q.groups() if g is not None) if q else ""
+    if not q or any(c in raw for c in ('"', "``", "''", '{"}')):
+        return "", (
+            "annote has offentlig:, but the text after it is not in matching quotes; "
+            f"no public title is used. Write {PUBLIC_TITLE_EXAMPLE} in Paperpile"
+        )
+    text = " ".join(unicodedata.normalize("NFC", unlatex(raw)).split())
+    if not text:
+        return "", "annote has offentlig: with empty quotes; no public title is used"
+    return text, None
+
+
 def annote_public_title(annote: str) -> str:
-    """The public title in Paperpile's annote field ("" if none): the quoted text after
-    `offentlig:`, as in  offentlig: "Innsynssvar fra Statens vegvesen, 2022".
-    `offentlig:` must start the field or follow . or ; (the .bib file turns line breaks
-    into spaces). Without quotes, the rest of the field is the title. Nothing else in
-    annote reaches kilder.yaml."""
-    m = re.search(r"(?i)(?:^|[.;])\s*offentlig\s*:\s*", annote)
-    if not m:
-        return ""
-    rest = annote[m.end():]
-    q = re.match(r"``(.*?)''|\"(.*?)\"|\{\"\}(.*?)\{\"\}", rest, re.S)
-    text = next(g for g in q.groups() if g is not None) if q else rest
-    text = unicodedata.normalize("NFC", unlatex(text))
-    return " ".join(text.split())
+    """The public title in Paperpile's annote field ("" if none or unclear): the quoted
+    text after `offentlig:`, as in  offentlig: "Innsynssvar fra Statens vegvesen, 2022"
+    (also ``...'' from Paperpile). `offentlig:` can stand anywhere, also on its own line
+    after a note, but only once, and not as "ikke offentlig:". Without matching quotes
+    there is no title (see annote_public_title_problem).
+    Nothing else in annote reaches kilder.yaml."""
+    return _annote_public_title(annote)[0]
+
+
+def annote_public_title_problem(annote: str) -> str | None:
+    """Why an `offentlig:` in annote gives no public title, or None."""
+    return _annote_public_title(annote)[1]
 
 
 def is_label(label: str, wanted: str) -> bool:
@@ -1174,6 +1213,8 @@ def read_sources(
                         f"WARNING    {key}: the label {k!r} looks like {hint}, but is "
                         f"not; treated as a topic, so it has no effect"
                     )
+            if why := annote_public_title_problem(fields.get("annote", "")):
+                say(f"WARNING    {key}: {why}")
             sources[key] = Source(
                 key,
                 tops[0],

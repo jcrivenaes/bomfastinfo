@@ -85,16 +85,21 @@ neither the id nor the title reaches bomfastinfo. Citing one stops the Hugo buil
 
 1. Give it a citekey starting with `xxx_`, e.g. `xxx_2022--sotra_dv_innsyn_no2`.
    `check` and `convert` report private citekeys without it as `CITEKEY`.
-2. Write a neutral title on its own line in the **annote** field in Paperpile (turn
-   on `annote` in Paperpile's BibTeX export settings):
+2. Write a neutral title **in quotes** after `offentlig:` in the **annote** field in
+   Paperpile (turn on `annote` in Paperpile's BibTeX export settings):
 
    ```text
-   offentlig: Innsynssvar fra Statens vegvesen, 2022
+   offentlig: "Innsynssvar fra Statens vegvesen, 2022"
    ```
 
-   Only that line is read; the rest of annote never leaves the .bib file. Quotes
-   around the text are removed. `convert` copies it to `offentlig_tittel` in the
-   private `kilder.yaml`. Remove the line in Paperpile, and the field goes too.
+   It can stand anywhere in annote, also on its own line after a note, but only once
+   (and "ikke offentlig:" does not count). Only the quoted text is read; the rest of
+   annote never leaves the .bib file.
+   The quotes are required, because the .bib file turns line breaks into spaces, so
+   only the quotes show where the title ends. Without matching quotes (or with
+   empty ones) no title is used, and `convert`/`check` print a `WARNING`.
+   `convert` copies the title to `offentlig_tittel` in the private `kilder.yaml`.
+   Remove the line in Paperpile, and the field goes too.
 
 Export then writes only `id` and `tittel: <offentlig_tittel>`, and the shortcode shows
 that text without a link. **The id and `offentlig_tittel` are public**, so keep names,

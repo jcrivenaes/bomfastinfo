@@ -280,17 +280,39 @@ def test_private_entry():
     [
         ("", ""),
         ("bare et notat", ""),
-        ("offentlig: Innsynssvar, 2022", "Innsynssvar, 2022"),
         ("offentlig: ``Email svar fra SVV 2022 no 3''", "Email svar fra SVV 2022 no 3"),
         ('Notat.  Offentlig :  "Svar fra Vegvesen"  mer', "Svar fra Vegvesen"),
         ("Lest 2024. offentlig: ``Svar no 3'' privat notat", "Svar no 3"),
-        ("offentlig: Svar uten\n   anførselstegn", "Svar uten anførselstegn"),
-        (r"offentlig: Svar fra Statens vegvesen, Bj{\o}rnafjorden", "Svar fra Statens vegvesen, Bjørnafjorden"),
+        ('offentlig: "Svar over\n   to linjer"', "Svar over to linjer"),
+        (r'offentlig: "Svar fra Statens vegvesen, Bj{\o}rnafjorden"', "Svar fra Statens vegvesen, Bjørnafjorden"),
         ("ikke offentlig: X", ""),
+        ('ikke offentlig: "X"', ""),
+        ("Ikke-offentlig: ``X''", ""),
+        ("uoffentlig: ``X''", ""),
+        ('Internt notat uten punktum\noffentlig: "N{\\o}ytral tittel"', "Nøytral tittel"),
+        ('Ikke offentlig, se e-post. offentlig: "Svar"', "Svar"),
     ],
 )
 def test_annote_public_title(annote, title):
     assert ppkilder.annote_public_title(annote) == title
+    assert ppkilder.annote_public_title_problem(annote) is None
+
+
+@pytest.mark.parametrize(
+    "annote",
+    [
+        "offentlig: Innsynssvar, 2022",  # no quotes: where does it end?
+        "offentlig: Neutral public title\nINTERNAL-NOTE",
+        'offentlig: "Neutral public title INTERNAL-NOTE',  # unclosed
+        "offentlig: ``Neutral public title INTERNAL-NOTE",  # unclosed
+        'offentlig: ""',
+        "offentlig: ``Tittel \"x\" mer''",  # mixed quotes
+        'offentlig: "En" og senere offentlig: "To"',  # which one?
+    ],
+)
+def test_annote_public_title_unclear(annote):
+    assert ppkilder.annote_public_title(annote) == ""
+    assert ppkilder.annote_public_title_problem(annote)
     assert ppkilder.private_entry({"id": "b", "offentlig_tittel": ""}) is None
 
 
