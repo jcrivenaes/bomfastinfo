@@ -1,5 +1,5 @@
 ---
-title: "Undervurderer Vegvesenet hva det vil koste å drifte og vedlikeholde Hordfast?"
+title: "Hva vil det koste å drifte og vedlikeholde Hordfast?"
 date: 2026-11-23
 draft: true
 author: "J. C. Rivenæs. Forskjellige AI-motorer er brukt både i skriving og kildeinnhenting, som Claude og ChatGPT."
@@ -7,37 +7,30 @@ categories: ["Samfunnsnytte", "Sammenligninger"]
 ---
 
 En vei er ikke ferdig betalt når snora er klippet. Den skal brøytes, lyses opp,
-inspiseres, repareres og etter hvert delvis bygges om, i hundre år. Statens vegvesen
-regner med at dette koster rundt 170–210 millioner kroner i året for hele Hordfast. Det
-er omtrent det samme som Vegvesenets egen tommelfingerregel gir for Bjørnafjordbroen
-alene. Vi kommer til om lag 380–555 millioner i året, altså 2–3 ganger så mye. Spennet går fra det middels til det
-høye nivået i vårt eget overslag. Danske anslag for Kattegat, regnet over hele levetiden og uten drift av bomanlegg, gir om
-lag 535 millioner og ligger innenfor.
-Spennet rommer ikke alle tallene vi har funnet: Satsene fra Storebælt gir 250–410 millioner (385–625 målt mot det opprinnelige anleggsbudsjettet), satsene fra Rogfast 315–405, og det
-laveste overslaget vårt 215. Det siste ligger nær Vegvesenets tall, men krever at alle delene blir billige samtidig.
-Den andre veien går det også: Kontraktsprisen for Sotrasambandet, en av få markedspriser vi har, gir om lag 400–700
-millioner, avhengig av hvor mange år betalingen dekker. Kattegat-anslaget med drift av bomanlegg gir 690. Legger vi til et
-tillegg for flytebroen og en margin for uforutsette rehabiliteringer, slik Lærdalstunnelen og flytebroene i Washington har
+inspiseres, asfalteres, repareres og etter hvert delvis bygges om, i kanskje hundre år fremover. I reguleringsplanen regner Statens vegvesen
+med at dette koster i gjennomsnitt rundt 190 millioner 2023-kroner i året (170–210 millioner) for hele Hordfast. Er dette realistisk? Nei, mener vi. Ved å sammenligne med en rekke andre anlegg, samt estimater fra europeisk forskning, kommer vi til om lag 380–555 millioner i året, altså 2–3 ganger så mye. Tar vi med uforutsette oppgraderinger som følge av teknisk svikt eller nye krav, kan tallet bli enda større.
+
+Et godt eksempel er danske anslag for den planlagte Kattegatforbindelsen. Overført til Hordfast gir de om lag 535 millioner i året regnet over hele levetiden, uten drift av bomanlegg. Et annet eksempel er Sotrasambandet. Kontraktsprisen for drift og vedlikehold, en av få markedspriser vi har, gir, overført til Hordfast, om lag 685
+millioner. Legger vi så inn et tillegg for flytebroen og en margin for uforutsette rehabiliteringer, slik Lærdalstunnelen og flytebroene i Washington har
 hatt, kommer vi til om lag 745 millioner. Det siste er vår vurdering, ikke et erfaringstall, men til sammen viser tallene at
-den øvre enden av spennet heller er forsiktig enn ytterliggående. I denne artikkelen ser vi på hvorfor tallet er så lavt, og hva det
-betyr for regnestykket.
+den øvre enden av spennet heller er forsiktig enn ytterliggående. Flere andre eksempler støtter opp under vår påstand.
 
 ## Oppsummert: k-faktorene
 
 Tabellen samler de viktigste tallene i artikkelen. **k-faktoren** er hva drift og vedlikehold koster i året, i prosent av
 byggekostnaden. Den er forklart [nedenfor](#hva-er-drift-vedlikehold-og-reinvesteringer). For hver k-faktor har vi regnet ut
-hva den gir for Hordfast, med en byggekostnad på om lag 44 milliarder 2023-kroner uten mva. Siste kolonne viser hvor mange
+hva den gir for Hordfast, med en byggekostnad på om lag 44 milliarder 2023-kroner uten mva. (prisjustert fra reguleringsplanen). Siste kolonne viser hvor mange
 ganger Vegvesenets 170–210 millioner det er. Radene er gruppert etter anlegg, med anslagene for Hordfast til slutt.
 
-| Grunnlag | Type tall | k (%) | Hordfast, mill. kr per år uten mva. | Ganger Vegvesenets anslag |
+| Grunnlag | Type tall | k (%) | Overført til Hordfast, mill. kr per år uten mva. | Ganger Vegvesenets Hordfast-anslag |
 |---|---|---:|---:|---:|
 | **[Sotrasambandet](#sotrasambandet)**, bro, tunneler og vei | | | | |
 | MOTIV 2016 | Anslag | 0,60 | ca. 265 | 1,3–1,6 |
 | KS2 2018 | Anslag | 0,63 | ca. 275 | 1,3–1,6 |
-| Kontrakt 2022, driftsstandard (25 eller 15 år) | Kontraktspris | 0,94–1,56 | 410–685 | 2,0–4,0 |
+| Kontrakt 2022, driftsstandard (15 år) | Kontraktspris | 1,56 | ca. 685 | 3,3–4,0 |
 | **[Ryfast og Eiganes](#ryfast-og-eiganestunnelen)**, tunneler | | | | |
-| KS2, ved vedtaket | Anslag | 0,68–0,83 | 300–365 | 1,4–2,1 |
-| Menon, etterevaluering | Nyere modellanslag | 1,28–1,56 | 560–685 | 2,7–4,0 |
+| KS2, ved vedtaket | Anslag | 0,83 | ca. 365 | 1,7–2,1 |
+| Menon, etterevaluering | Nyere modellanslag | 1,56 | ca. 685 | 3,3–4,0 |
 | **[Rogfast](#rogfast)**, undersjøisk tunnel, brutto | | | | |
 | Samferdselsministeren 2023 | Anslag | 0,72–0,92 | 315–405 | 1,5–2,4 |
 | **[Storebælt](#k-faktoren-for-storebælt)**, hele forbindelsen, også jernbane og bomanlegg | | | | |
@@ -50,10 +43,10 @@ ganger Vegvesenets 170–210 millioner det er. Radene er gruppert etter anlegg, 
 | **[Broer, COST 345](#hva-landene-brukte)**, riks- og fylkesveibroer | | | | |
 | Norge brukte, 1990-tallet | Faktisk | 0,46 | ca. 200 | 1,0–1,2 |
 | [Anbefalt behov](#hva-de-mente-trengs) | Anbefaling | 1,60–1,70 | 705–750 | 3,4–4,4 |
-| **[Hordfast, Vegvesenet](#hva-vegvesenet-har-regnet-med)**, hele Hordfast, netto | | | | |
+| **[Hordfast, Vegvesenet](#vegvesenets-anslag-for-hordfast)**, plandokument, netto | | | | |
 | [KU 2016](#tidligere-anslag-var-høyere) | Anslag | 0,57 | ca. 250 | 1,2–1,5 |
-| Fagrapport 2024 | Anslag | 0,39–0,48 | 170–210 | 1 |
-| **[Hordfast, vårt overslag](#summen)**, hele Hordfast, brutto | | | | |
+| Reguleringsplan 2024 | Anslag | 0,39–0,48 | 170–210 | 1 |
+| **[Hordfast, vårt overslag](#summen)**, brutto | | | | |
 | Lavt | Overslag | 0,49 | ca. 215 | 1,0–1,3 |
 | Middels | Overslag | 0,86 | ca. 380 | 1,8–2,2 |
 | Høyt | Overslag | 1,26 | ca. 555 | 2,6–3,3 |
@@ -66,12 +59,12 @@ over Vegvesenets anslag. Det gjør også Menons etterevaluering av Ryfast, som e
 analyser av andre tunnelprosjekter.
 
 Radene er ikke helt like. Noen gjelder bare tunneler eller bare broer, noen har med jernbane eller bomanlegg, og noen er
-brutto der Vegvesenets tall er netto. Spennet for Ryfast og Eiganes avhenger av om D&V-tallene er med mva. Alle beløpene
+brutto der Vegvesenets tall er netto. Alle beløpene
 for Hordfast er k-faktoren ganger 44 milliarder. De kan derfor avvike litt fra beløp i teksten som er prisjustert på
 annen måte. Forbeholdene står under hvert eksempel.
 
 Tar vi bort bomanlegget, tilsvarer [Kattegat-satsen over hele levetiden](#forbehold) om lag 1,21 %, eller 535 millioner for
-Hordfast. Det er litt under vårt høye overslag. Ingen av dem har med ekstra kostnader for en flytebro i saltvann.
+Hordfast. Det er litt under vårt høye overslag. Ingen av dem har med ekstra kostnader for en rekordlang flytebro over dypt saltvann i et værhardt klima.
 
 Uplanlagte utgifter er bare med i den nederste raden, høyt med tillegg, som en margin på 0,25 % av byggekostnaden i
 året. Rehabiliteringen av [Lærdalstunnelen](#lærdalstunnelen) alene
@@ -85,7 +78,7 @@ slik:
 - **Investering** er det å bygge veien: broer, tunneler, vei og alt utstyr fram til
   åpningsdagen. Det er dette tallet som oftest nevnes i debatten,
   {{< kilde id="oslo_economics_2026--e39_vestland_oppsummering" tekst="for Hordfast om lag 54 milliarder 2023-kroner" >}},
-  eller rundt 60 milliarder i dagens kroneverdi.
+  eller rundt 60 milliarder i dagens kroneverdi. Disse tallene er med mva. Uten mva., som i snitt utgjør om lag 22 %, blir det om lag 44 milliarder 2023-kroner.
 
 - **Drift** er det som må gjøres hver dag eller hvert år for at veien skal fungere og være
   trygg: brøyting og strøing, strøm til lys og vifter i tunnelene, vask, rydding,
@@ -106,7 +99,7 @@ regnskap. Det har betydning når anlegg skal sammenlignes, og vi kommer tilbake 
 
 **Livsløpskostnad** er summen av alt: investeringen pluss all drift, alt vedlikehold og
 alle reinvesteringer gjennom hele levetiden. For en bro som skal stå i 100 år, kan D&V
-fort bli like stor som selve byggingen. Det er nettopp denne tommelfingerregelen
+fort bli like stor som, eller større enn, selve byggingen. Det er nettopp denne tommelfingerregelen
 Vegvesenet har brukt for Bjørnafjordbroen.
 
 Kostnadene kommer heller ikke jevnt. De første 10–15 årene er alt nytt, og det er
@@ -135,7 +128,7 @@ For at k-faktorer skal kunne sammenlignes, må tre ting være på plass:
   k-faktoren større eller mindre ut bare fordi prisene har endret seg.
 - **Ikke diskontert.** Investeringen er det anlegget faktisk koster å bygge, ikke en
   nåverdi. D&V er det det koster i et vanlig år.
-- **Samme innhold.** Det må være klart om D&V-tallet tar med reinvesteringer, og om
+- **Samme innhold.** Det må være klart om D&V-tallet tar med reinvesteringer og en margin for det uforutsette, og om
   begge tallene er med eller uten mva.
 
 Lenger ned bruker vi k-faktoren for å sammenligne Hordfast med andre store anlegg.
@@ -145,7 +138,7 @@ Hvorfor betyr dette noe?
 Hele regningen etter åpningen går derfor over statsbudsjettet, år etter år, og konkurrerer med
 vedlikeholdet av resten av veinettet.
 
-## Hva Vegvesenet har regnet med
+## Vegvesenets anslag for Hordfast
 
 Vegvesenets siste anslag for D&V på Hordfast står i
 {{< kilde id="svv_2024--hfast_regplan_prissette_konsekvenser" tekst="fagrapporten om prissatte konsekvenser" >}}
@@ -187,9 +180,8 @@ blir D&V da om lag 43 prosent av byggekostnaden.
 for de ulike alternativene. K-faktoren endrer seg lite om vi bruker disse tallene i stedet.
 
 To forhold er verdt å merke seg allerede nå. For det første er tallet en *netto*
-økning: det er det nye anlegget minus det Vegvesenet slipper å bruke på dagens vei og
-ferjekaier. For det andre teller bare de første 40 årene med, selv om broene er bygget
-for å stå i 100 år. Vi kommer tilbake til begge deler.
+økning for D&V: det er det nye anlegget minus det Vegvesenet slipper å bruke på dagens vei og
+ferjekaier. Bruttotallet for Hordfast blir derfor noe høyere. For det andre teller bare de første 40 årene med, selv om broene er bygget for å stå i 100 år. Vi kommer tilbake til begge deler.
 
 [^annuitet]: Nåverdien er regnet til sammenligningsåret 2025, mens kostnadene påløper
     i 2032–2071. Vi har derfor først regnet nåverdien fram til 2032 (ganget med
@@ -210,9 +202,9 @@ Nåverdien ble derimot regnet til åpningsåret, ikke sju år
 før åpningen. Det har vi tatt hensyn til. Fordelt jevnt over 40 år gir 2016-anslaget om lag 210–230 millioner
 2016-kroner i året. Prisjustert med byggekostnadsindeksen for veianlegg (faktor 1,4 fra 2016 til 2023)
 blir det rundt **290–325 millioner 2023-kroner i året**. Det er omtrent 60 prosent mer
-enn i 2024. Brukes konsumprisindeksen i stedet, blir det 260–290 millioner, om lag 40 prosent mer.[^ssb]
+enn i 2024. Brukes konsumprisindeksen i stedet, blir det 260–290 millioner, 40–50 prosent mer.[^ssb]
 
-Denne forskjellen kan ikke leses som en ren nedgang. En del av den er metode. I nyere versjoner av EFFEKT
+En del av denne forskjellen kan skyldes endret metode i anslagene. I nyere versjoner av EFFEKT
 {{< kilde id="svv_2025--effekt_6_dot_8_user_manual" side="83" tekst="realprisjusteres ikke drift og vedlikehold lenger" >}} etter det felles prisnivået. Det følger hovedregelen i
 {{< kilde id="regjeringen_2021--rundskriv_r_samf_oko_analyser" side="3" tekst="Finansdepartementets rundskriv R-109/2021" >}}
 (punkt 6.1.2), som er at alle priser holdes reelt uendret gjennom perioden. Er det regnet med realprisvekst i 2016, er nåverdien den gangen høyere av
@@ -247,7 +239,7 @@ og ferjekaier på riksveinettet i 2019 var på i overkant av 400 millioner krone
 
 **2024:** Fem år senere er hele Hordfast, altså flytebroen, hengebroen, 13–17 km tunnel
 og veien, anslått til 170–210 millioner kroner i året. Det er omtrent det
-tommelfingerregelen ga for Bjørnafjordbroen alene.
+tommelfingerregelen fra 2019 ga for Bjørnafjordbroen alene.
 
 | Anslag | Hva det gjelder | Byggekostnad uten mva. | D&V per år | År for kroneverdi | k-faktor (%) |
 | ----- | --- | --- | --- | --- |--- |
@@ -270,7 +262,7 @@ detaljert planlagt, bør det forklares hvor mye som skyldes ny metode, ny løsni
 
 ### Sotrasambandet
 
-Sotrasambandet har en del likheter med Hordfast. Det er
+Sotrasambandet har en del likheter med Hordfast: en blanding av firefeltsvei, broer og tunneler i vestlandsk klima, bare i mindre skala. Målt i lengde er det under en femtedel av Hordfast, 9,4 mot om lag 55 km. Det er
 {{< kilde id="regjeringen_2017--sotrasambandet_prop_41s" side="2" tekst="9,4 km ny firefelts vei, der om lag 4,6 km går i tunnel" >}},
 og prosjektet har en ny firefelts bro over Sotrasundet. Broen er om lag 950 meter lang
 og har et hovedspenn på om lag 590 meter. I tillegg kommer tre mindre broer. Byggeteknisk er
@@ -312,13 +304,16 @@ det årlige vederlaget skal
 {{< kilde id="regjeringen_2017--sotrasambandet_prop_41s" side="8" tekst="dekke drift og vedlikehold samt resten av investeringskostnadene" >}}.
 Tyngre vedlikehold kan derfor ligge i andre betalinger enn de 4 000 millionene. Offentlige
 dokumenter viser ikke hvordan det er fordelt. Tallet på 267 millioner kroner i året er trolig
-en *nedre grense* for hva drift og vedlikehold koster.
+en *nedre grense* for hva drift og vedlikehold koster. Merk også at alle tallene gjelder bare de første
+årene: anslagene fra MOTIV og KS2 de første 25 årene, og kontrakten de første 15. Det er før det tyngre vedlikeholdet og
+de store reinvesteringene kommer, og erfaringsmessig er D&V-kostnadene lavest i denne perioden. Det er derfor god grunn til
+å tro at k-faktoren for hele levetiden er betydelig høyere.
 
 For å regne en k-faktor trenger vi en byggekostnad som kan sammenlignes med den Vegvesenet
 oppgir for vanlige prosjekter. Statsbudsjettet gir bare betalingene til OPS-selskapet.
 Vi har derfor regnet oss tilbake til byggekostnaden.[^sotra-bygg] Resultatet er om lag
 17 milliarder 2022-kroner med mva. Med det som nevner blir k-faktoren om lag 1,6 %. Bruker
-vi andre rimelige avgrensninger av investeringen, havner den mellom 1,5 og 2,0 %.
+vi andre rimelige avgrensninger av investeringen, havner den mellom 1,5 og 1,9 %.
 
 | Anslag | D&V per år | Byggekostnad | År for kroneverdi | k-faktor (%) |
 |---|---:|---:|:---:|---:|
@@ -339,13 +334,14 @@ Dette er relevant for Hordfast, fordi også Vegvesenets tall for Hordfast bygger
 erfaringstall, riktignok i et annet verktøy (EFFEKT), og uten markedspris. For Sotrasambandet ble anslaget prøvd i et marked, og
 prisen ble langt høyere. Sotrasambandet er dessuten kortere, har en konvensjonell bro og har ingen undersjøiske tunneler.
 
-To forbehold trekker andre veien. Det første er at en OPS-pris kan inneholde et ekstra påslag for risiko. Fortjeneste og
+Ett forbehold trekker andre veien: En OPS-pris kan inneholde et ekstra påslag for risiko. Fortjeneste og
 vanlig risiko skiller ikke OPS fra annen drift: Også vanlige drifts- og vedlikeholdskontrakter går til entreprenører som
 tar betalt for begge deler, og det ligger dermed også i erfaringstallene. Forskjellen er at OPS-selskapet binder seg til en
 fast pris i 15 år og selv står ansvarlig for tilstanden på veien. Det kan gi et ekstra påslag, men vi vet ikke hvor stort det
-er. Det andre er at 267 millioner i året forutsetter at de 4 000 millionene
-dekker 15 år, slik vi leser proposisjonen. Gjelder de i stedet 25 år, blir det 160 millioner i året og en k-faktor på om lag
-0,9 %, fortsatt over Vegvesenets 0,6 %.
+er. Perioden på 15 år er derimot klar. Proposisjonen sier at
+{{< kilde id="regjeringen_2021--statsbudsjett_sd_2021_2022" side="126" tekst="perioden for årlig utbetaling for driftsstandard endres fra 25 til 15 år, med en opsjon om forlengelse med inntil 10 år" >}},
+og de 4 000 millionene står i den reviderte finansieringstabellen i samme proposisjon. Brukes opsjonen, kommer de ti
+årene i tillegg og må betales for seg.
 
 ### Ryfast og Eiganestunnelen
 
@@ -384,16 +380,24 @@ til sammen
 Tallene er justert med byggekostnadsindeksen for veianlegg, ikke diskontert, og med mva.
 Byggekostnaden ble 22 % høyere enn den opprinnelige styringsrammen.
 
-| Anslag | D&V per år | Byggekostnad (med mva.) | År for kroneverdi | k-faktor (%) |
+D&V-tallene er derimot uten mva. Menon har hentet dem fra Vegvesenets samfunnsøkonomiske analyser, og der er D&V
+[uten mva.](#forbehold), slik metoden krever. Byggekostnaden må derfor også tas uten mva. Da blir den om lag
+13,0 milliarder 2023-kroner.
+
+| Anslag | D&V per år, uten mva. | Byggekostnad, uten mva. | År for kroneverdi | k-faktor (%) |
 |---|---:|---:|:---:|---:|
-| KS2 (ved vedtaket) | ca. 108 mill. | 15,8 mrd. | 2023 | 0,68 |
-| Menon (etterevaluering) | ca. 202 mill. | 15,8 mrd. | 2023 | 1,28 |
+| KS2 (ved vedtaket) | ca. 108 mill. | ca. 13,0 mrd. | 2023 | 0,83 |
+| Menon (etterevaluering) | ca. 202 mill. | ca. 13,0 mrd. | 2023 | 1,56 |
 {.tabell-liten}
 
-Hvis D&V-tallene er uten mva., slik de er for Hordfast, må byggekostnaden også tas uten
-mva. Da blir den om lag 13,0 milliarder kroner, og k-faktoren blir om lag 0,8 % med KS2-tallet
-og 1,6 % med Menons tall. Måler vi KS2-tallet mot den opprinnelige styringsrammen
-(12,9 milliarder 2023-kroner med mva.), blir k-faktoren om lag 0,8 %.
+Måler vi KS2-tallet mot den opprinnelige styringsrammen (12,9 milliarder 2023-kroner med mva., om lag 10,6 milliarder
+uten), blir k-faktoren om lag 1,0 %.
+
+I Menons samfunnsøkonomiske analyse står D&V som en nåverdi på
+{{< kilde id="menon_2024--evaluering_ryfast_eiganes" side="69" tekst="5,6 milliarder 2023-kroner over 75 år" >}}.
+Regnet om til et årlig beløp, med 4 % rente de første 40 årene, 3 % de neste 35 og fra åpningen i 2019–2020, gir det om
+lag 190–200 millioner kroner i året. Det stemmer med de 202 millionene Menon oppgir, og det er dette årlige tallet vi
+bruker i k-faktoren.
 
 Uansett avgrensning er poenget det samme. Det er samme type anlegg som
 tunneldelen av Hordfast. Forutsetningen om drift og vedlikehold ved vedtaket var omtrent
@@ -760,7 +764,7 @@ Det laveste tallet gjelder lokalveier der
 Riksveibroene er derimot av betong og stål, og de er særlig utsatt for klorider fra veisalt.
 COST 345 konkluderte med at broer på riksveinettet, i den tilstanden de var, trenger
 {{< kilde id="brady_etal_2003--cost_345_summary_roads" side="44" tekst="1,6–1,7 % av erstatningsverdien i året" >}},
-og foreslo 1,25 % for mindre veier. **Det er om lag tre ganger det Norge brukte.** Noe av
+og foreslo 1,25 % for mindre veier. **Det er om lag tre–fire ganger det Norge brukte.** Noe av
 forskjellen skyldes at behovet regnes med fornyelse, mens det norske tallet fra COST 345 er uten.
 
 BRIME er mer forsiktig. Rapporten skriver at den enkleste metoden er å regne vedlikehold som en
@@ -936,7 +940,8 @@ tallene tilsier: 250–410 millioner med Storebælt-satsene, eller 385–625 må
   etter 31 år, og halve Hood Canal Bridge måtte bygges på nytt etter 18 år.
 
 Begge tilleggene er skjønn. Resultatet, om lag 745 millioner i året, ligger likevel nær andre øvre tall vi har funnet:
-COST 345-behovet overført til hele Hordfast (705–750), Sotra-kontrakten (685) og Kattegat regnet over hele levetiden (690).
+COST 345-behovet overført til hele Hordfast (705–750), Sotra-kontrakten og Menons anslag for Ryfast (begge om lag 685) og
+Kattegat regnet over hele levetiden (690).
 Den øvre enden av spennet vårt, 555 millioner, er derfor heller forsiktig.
 
 Tre forbehold hører med:
@@ -947,8 +952,8 @@ Tre forbehold hører med:
   som tilsvarer om lag 30 millioner i året.[^ferjekai] Legger vi det til, blir Vegvesenets anslag rundt 200–240 millioner. Det
   middels nivået er da 1,6–1,9 ganger så høyt. Vanlig drift og vedlikehold av dagens ferjekaier og vei
   kommer også til fradrag, men det er ikke oppgitt hvor mye.
-- **Mva.** Vi vet ikke om tunneltallene er med eller uten mva. Er de med, blir tunnelposten lavere, men summen på
-  middels nivå endrer seg bare med om lag 15 millioner.
+- **Mva.** Vi vet ikke om Rogfast-tallet, som brukes i det middels nivået, er med eller uten mva. Er det med, blir
+  tunnelposten om lag 15 millioner lavere. Ryfast-tallene i det lave og det høye nivået er uten mva.
 - **Flytebroen.** Ingen av satsene er laget for en flytebro i saltvann. Vegvesenet mente i 2019 at kostnaden ville bli
   lavere enn tommelfingerregelen. Erfaringer fra en så lang flytebro finnes ikke.
 
@@ -1150,8 +1155,8 @@ går lenger. Snittet er 562 millioner danske kroner i året over 40 år og 612 m
 «etter 60 år» gjelde ut perioden. Det er 9 % mer. Regner vi på samme måte for hele levetiden, stiger
 Kattegat-satsen for hele prosjektet fra 1,44 til 1,57 %. Overført til Hordfast gir det om lag 690 millioner kroner i året.
 Det ligger over spennet vårt på 380–555 millioner, som går fra det middels til det høye nivået i overslaget nedenfra.
-Også kontraktsprisen for Sotrasambandet går høyere: En k-faktor på 1,6 % gir om lag 700 millioner kroner i året for
-Hordfast, og 0,9 %, om betalingen dekker 25 år, om lag 400 millioner.
+Også kontraktsprisen for Sotrasambandet går høyere: En k-faktor på 1,56 % gir om lag 685 millioner kroner i året for
+Hordfast.
 
 Kattegat-tallet omfatter drift av
 {{< kilde id="sund_baelt_2018--kattegat_dv_veiforbindelse" side="1" tekst="betalingsanlegg" >}}, som ikke er med i Vegvesenets tall. Hvor mye det
@@ -1168,7 +1173,8 @@ tallfestes i dag.
 omfatter jernbanen, Kattegat-anslagene og Storebælt omfatter bomstasjoner, og Sotra-kontrakten dekker trolig bare en del av kostnadene. Vegvesenets tall
 for Hordfast er netto, mens de fleste andre er brutto. Vi har rettet for dette der vi kan, men ikke overalt.
 
-**Mva.** D&V i EFFEKT er uten mva. ifølge brukerveiledningen. For Ryfast, Rogfast, Storebælt og Kattegat oppgir ikke
+**Mva.** D&V i EFFEKT er uten mva. ifølge brukerveiledningen. Det gjelder også Menons tall for Ryfast og Eiganes, som
+bygger på Vegvesenets samfunnsøkonomiske analyser. For Rogfast, Storebælt og Kattegat oppgir ikke
 kildene hvordan mva. er behandlet for D&V. K-faktoren påvirkes bare hvis D&V og byggekostnad er ført ulikt.
 
 **Prisomregning.** Vi har brukt byggekostnadsindeksen for veianlegg for norske byggekostnader og den danske
