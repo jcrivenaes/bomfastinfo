@@ -69,10 +69,10 @@
   {{- $title := delimit (slice $e.dokument $e.tittel) " – " -}}
   {{- $title = strings.Trim (replace $title "<nil>" "") " –" -}}
   {{- if $url -}}
-    <a class="kilde" href="{{ printf "%s%s" $url (cond (strings.HasSuffix (lower (index (split $url "?") 0)) ".pdf") $anchor "") | safeURL }}"{{ with $title }} title="{{ . }}"{{ end }}>{{ $label }}</a>
-    {{- if and $archive $showArchive }} <a class="kilde-arkiv" href="{{ printf "%s%s" $archive (cond (strings.Contains (lower $archive) ".pdf") $anchor "") | safeURL }}">(arkivert)</a>{{- end -}}
+    <a class="kilde" href="{{ printf "%s%s" $url (cond (strings.HasSuffix (lower (index (split $url "?") 0)) ".pdf") $anchor "") | safeURL }}" target="_blank" rel="noopener noreferrer"{{ with $title }} title="{{ . }}"{{ end }}>{{ $label }}</a>
+    {{- if and $archive $showArchive }} <a class="kilde-arkiv" href="{{ printf "%s%s" $archive (cond (strings.Contains (lower $archive) ".pdf") $anchor "") | safeURL }}" target="_blank" rel="noopener noreferrer">(arkivert)</a>{{- end -}}
   {{- else if $archive -}}
-    <a class="kilde" href="{{ printf "%s%s" $archive (cond (strings.Contains (lower $archive) ".pdf") $anchor "") | safeURL }}">{{ $label }}</a> (arkivert)
+    <a class="kilde" href="{{ printf "%s%s" $archive (cond (strings.Contains (lower $archive) ".pdf") $anchor "") | safeURL }}" target="_blank" rel="noopener noreferrer">{{ $label }}</a> (arkivert)
   {{- else -}}
     {{- /* Private kilde (_PRIVAT/_INNSYN) eller uten nettadresse (_NO_URL): bare tekst. */ -}}
     <span class="kilde kilde-uten-lenke"{{ with $title }} title="{{ . }}"{{ end }}>{{ $label }}</span>

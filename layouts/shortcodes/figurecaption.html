@@ -14,7 +14,7 @@
   {{- else if or $caption $linkText $after }}
     <figcaption class="bf-figure-caption">
       {{- if and $linkText $linkUrl -}}
-        {{- if $caption -}}{{ $caption }} {{- end -}}<a href="{{ $linkUrl | safeURL }}">{{ $linkText }}</a>{{- if $after -}} {{ $after }}{{- end -}}
+        {{- if $caption -}}{{ $caption }} {{- end -}}<a href="{{ $linkUrl | safeURL }}"{{ if hasPrefix $linkUrl "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $linkText }}</a>{{- if $after -}} {{ $after }}{{- end -}}
       {{- else -}}
         {{- $caption -}}
       {{- end -}}
